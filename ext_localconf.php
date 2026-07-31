@@ -35,11 +35,14 @@ defined('TYPO3') || defined('TYPO3_MODE') || die();
         'ProvenExpert (server-side)'
     );
 
-    // Icon of the content element (Configuration/Icons.php only exists as of v11).
-    \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(\TYPO3\CMS\Core\Imaging\IconRegistry::class)
-        ->registerIcon(
-            'content-bm1-provenexpert',
-            \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
-            ['source' => 'EXT:bm1_provenexpert/Resources/Public/Icons/ContentElement.svg']
-        );
+    // Icon of the content element. From v11 on this happens in
+    // Configuration/Icons.php - doing it here is deprecated there.
+    if ((new \TYPO3\CMS\Core\Information\Typo3Version())->getMajorVersion() < 11) {
+        \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(\TYPO3\CMS\Core\Imaging\IconRegistry::class)
+            ->registerIcon(
+                'content-bm1-provenexpert',
+                \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
+                ['source' => 'EXT:bm1_provenexpert/Resources/Public/Icons/ContentElement.svg']
+            );
+    }
 })();
