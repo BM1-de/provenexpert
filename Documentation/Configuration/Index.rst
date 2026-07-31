@@ -41,8 +41,6 @@ exactly as intended.
 ..  list-table::
     :header-rows: 1
 
-    *   -   :code:`autoInsert`
-        -   place the rating before :code:`</body>` on every page, default on
     *   -   :code:`ratingStyle`
         -   Output
     *   -   :code:`starsInline` (default)
