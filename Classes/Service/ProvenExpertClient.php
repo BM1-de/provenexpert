@@ -25,6 +25,8 @@ class ProvenExpertClient implements LoggerAwareInterface
 
     private const RATING_URL = 'https://www.provenexpert.com/api_rating_v2.json';
 
+    private const WIDGET_URL = 'https://www.provenexpert.com/api/v1/widget/create';
+
     /**
      * Version marker the official script sends along.
      */
@@ -105,11 +107,96 @@ class ProvenExpertClient implements LoggerAwareInterface
         $data = $this->withCache(
             'rating_' . md5($url . '|' . $this->settings->getApiId()),
             function () use ($url) {
-                return $this->requestJson($url);
+                return $this->requestJson($url, 'GET', []);
             }
         );
 
         return $data ?? [];
+    }
+
+    /**
+     * Seal markup - an image with a link to the profile.
+     */
+    public function getSealHtml(?string $type = null, ?int $width = null): string
+    {
+        $data = $this->getSeal($type, $width);
+        $html = isset($data['html']) ? (string)$data['html'] : '';
+
+        return $this->removeScripts($html);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getSeal(?string $type = null, ?int $width = null): array
+    {
+        if (!$this->settings->hasCredentials()) {
+            $this->log('ProvenExpert API credentials are not configured.');
+
+            return [];
+        }
+
+        $type = $this->settings->normalizeSealType($type);
+        $width = $this->settings->normalizeSealWidth($width);
+
+        $data = $this->withCache(
+            'seal_' . md5($type . '|' . $width . '|' . $this->settings->getApiId()),
+            function () use ($type, $width) {
+                return $this->requestJson(self::WIDGET_URL, 'POST', [
+                    'form_params' => [
+                        'data' => ['type' => $type, 'width' => (string)$width],
+                    ],
+                ]);
+            }
+        );
+
+        return $data ?? [];
+    }
+
+    /**
+     * Downloads a binary resource - the seal image.
+     */
+    public function fetchBinary(string $url): ?string
+    {
+        try {
+            $response = $this->requestFactory->request($url, 'GET', [
+                'timeout' => $this->settings->getTimeout() * 2,
+                'allow_redirects' => true,
+            ]);
+        } catch (\Throwable $exception) {
+            $this->log('Downloading "' . $url . '" failed: ' . $exception->getMessage());
+
+            return null;
+        }
+
+        if ($response->getStatusCode() !== 200) {
+            $this->log('Downloading "' . $url . '" returned HTTP ' . $response->getStatusCode() . '.');
+
+            return null;
+        }
+
+        $body = (string)$response->getBody();
+
+        return $body !== '' ? $body : null;
+    }
+
+    /**
+     * Safety net: the ProvenExpert widget type "bar" answers with a <script>
+     * tag. Loading that would need consent again, which is exactly what this
+     * extension avoids - so such markup is dropped.
+     */
+    private function removeScripts(string $html): string
+    {
+        if (stripos($html, '<script') === false) {
+            return $html;
+        }
+
+        $this->log('The seal markup contained a script tag and it was removed. Supported types: '
+            . implode(', ', Settings::SEAL_TYPES) . '.');
+
+        $cleaned = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $html);
+
+        return (string)preg_replace('#<script\b[^>]*/?>#i', '', (string)$cleaned);
     }
 
     /**
@@ -168,14 +255,21 @@ class ProvenExpertClient implements LoggerAwareInterface
     /**
      * @return array<string, mixed>|null
      */
-    private function requestJson(string $url): ?array
+    /**
+     * @param array<string, mixed> $options
+     *
+     * @return array<string, mixed>|null
+     */
+    private function requestJson(string $url, string $method, array $options): ?array
     {
+        $options = array_merge($options, [
+            'auth' => [$this->settings->getApiId(), $this->settings->getApiKey()],
+            'timeout' => $this->settings->getTimeout(),
+            'headers' => ['Accept' => 'application/json'],
+        ]);
+
         try {
-            $response = $this->requestFactory->request($url, 'GET', [
-                'auth' => [$this->settings->getApiId(), $this->settings->getApiKey()],
-                'timeout' => $this->settings->getTimeout(),
-                'headers' => ['Accept' => 'application/json'],
-            ]);
+            $response = $this->requestFactory->request($url, $method, $options);
         } catch (\Throwable $exception) {
             $this->log('Request to "' . $url . '" failed: ' . $exception->getMessage());
 

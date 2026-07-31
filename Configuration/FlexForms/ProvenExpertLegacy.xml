@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!--
+    Data structure for TYPO3 v10 and v11, which require <TCEforms> and numeric
+    item arrays. From v12 on, ProvenExpert.xml is used instead.
+-->
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sheet.general</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.variant>
+                        <TCEforms>
+                            <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.variant</label>
+                            <config>
+                                <type>select</type>
+                                <renderType>selectSingle</renderType>
+                                <items type="array">
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.variant.rating</numIndex>
+                                        <numIndex index="1">rating</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.variant.seal</numIndex>
+                                        <numIndex index="1">seal</numIndex>
+                                    </numIndex>
+                                </items>
+                                <default>rating</default>
+                            </config>
+                        </TCEforms>
+                    </settings.variant>
+                    <settings.sealType>
+                        <TCEforms>
+                            <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType</label>
+                            <displayCond>FIELD:settings.variant:=:seal</displayCond>
+                            <config>
+                                <type>select</type>
+                                <renderType>selectSingle</renderType>
+                                <items type="array">
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType.portrait</numIndex>
+                                        <numIndex index="1">portrait</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType.landscape</numIndex>
+                                        <numIndex index="1">landscape</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType.square</numIndex>
+                                        <numIndex index="1">square</numIndex>
+                                    </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType.circle</numIndex>
+                                        <numIndex index="1">circle</numIndex>
+                                    </numIndex>
+                                </items>
+                                <default>portrait</default>
+                            </config>
+                        </TCEforms>
+                    </settings.sealType>
+                    <settings.sealWidth>
+                        <TCEforms>
+                            <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealWidth</label>
+                            <description>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealWidth.description</description>
+                            <displayCond>FIELD:settings.variant:=:seal</displayCond>
+                            <config>
+                                <type>input</type>
+                                <size>10</size>
+                                <eval>int</eval>
+                                <range type="array">
+                                    <lower>60</lower>
+                                    <upper>250</upper>
+                                </range>
+                                <default>250</default>
+                            </config>
+                        </TCEforms>
+                    </settings.sealWidth>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

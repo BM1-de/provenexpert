@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!--
+    Data structure for TYPO3 v12 and above (no <TCEforms>, associative items).
+    For v10/v11 see ProvenExpertLegacy.xml.
+-->
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <sheetTitle>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sheet.general</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.variant>
+                        <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.variant</label>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items>
+                                <numIndex index="0">
+                                    <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.variant.rating</label>
+                                    <value>rating</value>
+                                </numIndex>
+                                <numIndex index="1">
+                                    <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.variant.seal</label>
+                                    <value>seal</value>
+                                </numIndex>
+                            </items>
+                            <default>rating</default>
+                        </config>
+                    </settings.variant>
+                    <settings.sealType>
+                        <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType</label>
+                        <displayCond>FIELD:settings.variant:=:seal</displayCond>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items>
+                                <numIndex index="0">
+                                    <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType.portrait</label>
+                                    <value>portrait</value>
+                                </numIndex>
+                                <numIndex index="1">
+                                    <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType.landscape</label>
+                                    <value>landscape</value>
+                                </numIndex>
+                                <numIndex index="2">
+                                    <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType.square</label>
+                                    <value>square</value>
+                                </numIndex>
+                                <numIndex index="3">
+                                    <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealType.circle</label>
+                                    <value>circle</value>
+                                </numIndex>
+                            </items>
+                            <default>portrait</default>
+                        </config>
+                    </settings.sealType>
+                    <settings.sealWidth>
+                        <label>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealWidth</label>
+                        <description>LLL:EXT:bm1_provenexpert/Resources/Private/Language/locallang_db.xlf:flexform.sealWidth.description</description>
+                        <displayCond>FIELD:settings.variant:=:seal</displayCond>
+                        <config>
+                            <type>number</type>
+                            <size>10</size>
+                            <range>
+                                <lower>60</lower>
+                                <upper>250</upper>
+                            </range>
+                            <default>250</default>
+                        </config>
+                    </settings.sealWidth>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

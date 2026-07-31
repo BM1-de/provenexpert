@@ -90,10 +90,20 @@ every page automatically, centred, without any TypoScript.
 
 ### Content element
 
-Want it somewhere specific? Add the content element **ProvenExpert rating**
-there; the automatic placement then holds back, so there is never more than one
-review snippet per page. Switch the automatic placement off entirely with
-`autoInsert` in the extension configuration.
+The content element **ProvenExpert rating** shows either of two things:
+
+* **Rating** – stars, link and rich snippet. Placing it somewhere makes the
+  automatic placement hold back, so there is never more than one review snippet
+  per page. Switch the automatic placement off entirely with `autoInsert`.
+* **Seal** – the ProvenExpert seal as an image, in portrait, landscape, square
+  or circle, up to 250 pixels wide. The image is stored on your server and
+  delivered from there, so it works without consent as well. The seal carries
+  no structured data and can therefore sit on the same page as the rating.
+
+The ProvenExpert widget type `bar` is deliberately not offered: its API response
+is a `<script>` tag pointing at ProvenExpert, which would require consent again.
+Should such markup ever appear in a response, the extension strips it and writes
+a warning to the log.
 
 ### TypoScript
 
@@ -105,6 +115,10 @@ page.footerData.950 < lib.provenExpertRating
 
 # optional: override the configured layout
 page.footerData.950.style = stars
+
+# the seal, e.g. as a Fluid variable
+page.10.variables.provenExpertSeal < lib.provenExpertSeal
+page.10.variables.provenExpertSeal.type = square
 ```
 
 ### Fluid
@@ -114,6 +128,8 @@ page.footerData.950.style = stars
 
 <pe:rating />
 <pe:rating style="textInline" />
+<pe:seal />
+<pe:seal type="square" width="200" />
 ```
 
 ## Notes
@@ -130,7 +146,8 @@ page.footerData.950.style = stars
 ## What is sent where
 
 Only the web server talks to ProvenExpert. The visitor's browser loads nothing
-from ProvenExpert: no script, no image, no font. No cookies and no
+from ProvenExpert: no script, no image, no font - the seal image is copied to
+your server and served from there. No cookies and no
 `sessionStorage` entries are created, and no visitor data (IP address, user
 agent, …) reaches ProvenExpert. The rating is therefore rendered for every
 visitor and for search engines, without any interaction.

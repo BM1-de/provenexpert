@@ -16,9 +16,23 @@ want to place the snippet yourself.
 Content element
 ===============
 
-Add the content element :guilabel:`ProvenExpert rating` where the snippet
-should appear. The automatic placement then holds back, so there is never more
-than one review snippet on a page.
+Add the content element :guilabel:`ProvenExpert rating` where it should appear
+and choose what it shows:
+
+Rating
+    Stars, link and rich snippet. The automatic placement then holds back, so
+    there is never more than one review snippet on a page.
+
+Seal
+    The ProvenExpert seal as an image - portrait, landscape, square or circle,
+    up to 250 pixels wide. The image is stored below
+    :code:`typo3temp/assets/bm1_provenexpert/` and delivered from your own
+    domain. The seal carries no structured data, so it can sit on the same page
+    as the rating.
+
+The ProvenExpert widget type :code:`bar` is not offered on purpose: its API
+response is a :code:`<script>` tag pointing at ProvenExpert, which would require
+consent again.
 
 Google grants stars only for a snippet that is fully visible, and expects
 **one** review snippet per page.

@@ -9,6 +9,39 @@
             <trans-unit id="content_element.description">
                 <source>Shows the ProvenExpert rating (Google stars). The data is fetched on the server, so no third-party JavaScript is loaded and no consent is required.</source>
             </trans-unit>
+            <trans-unit id="flexform.variant">
+                <source>Show</source>
+            </trans-unit>
+            <trans-unit id="flexform.variant.rating">
+                <source>Rating (stars, link and rich snippet)</source>
+            </trans-unit>
+            <trans-unit id="flexform.variant.seal">
+                <source>Seal (image)</source>
+            </trans-unit>
+            <trans-unit id="flexform.sheet.general">
+                <source>Display</source>
+            </trans-unit>
+            <trans-unit id="flexform.sealType">
+                <source>Seal type</source>
+            </trans-unit>
+            <trans-unit id="flexform.sealType.portrait">
+                <source>Portrait</source>
+            </trans-unit>
+            <trans-unit id="flexform.sealType.landscape">
+                <source>Landscape</source>
+            </trans-unit>
+            <trans-unit id="flexform.sealType.square">
+                <source>Square</source>
+            </trans-unit>
+            <trans-unit id="flexform.sealType.circle">
+                <source>Circle</source>
+            </trans-unit>
+            <trans-unit id="flexform.sealWidth">
+                <source>Width</source>
+            </trans-unit>
+            <trans-unit id="flexform.sealWidth.description">
+                <source>Width of the seal image in pixels. ProvenExpert delivers at most 250.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -27,6 +27,17 @@ class Settings
     public const EXTENSION_KEY = 'bm1_provenexpert';
 
     /**
+     * Seal types the API accepts and that render without any JavaScript.
+     * The type "bar" is left out on purpose: its response is a <script> tag.
+     */
+    public const SEAL_TYPES = ['portrait', 'landscape', 'square', 'circle'];
+
+    /**
+     * ProvenExpert serves the widget images up to this width.
+     */
+    public const MAX_SEAL_WIDTH = 250;
+
+    /**
      * @var array<string, mixed>
      */
     private const DEFAULTS = [
@@ -39,6 +50,10 @@ class Settings
         'strokeColor' => '',
         'fillColor' => '',
         'fontColor' => '',
+        // Fallbacks for seals that do not specify type and width themselves;
+        // both are chosen per content element.
+        'sealType' => 'portrait',
+        'sealWidth' => self::MAX_SEAL_WIDTH,
     ];
 
     /**
@@ -102,6 +117,31 @@ class Settings
     public function autoInsert(): bool
     {
         return (bool)$this->getRaw('autoInsert');
+    }
+
+    /**
+     * Falls back to the default type for unknown values.
+     */
+    public function normalizeSealType(?string $type): string
+    {
+        $type = strtolower(trim((string)$type));
+
+        if (in_array($type, self::SEAL_TYPES, true)) {
+            return $type;
+        }
+
+        $configured = strtolower(trim((string)$this->getRaw('sealType')));
+
+        return in_array($configured, self::SEAL_TYPES, true) ? $configured : 'portrait';
+    }
+
+    public function normalizeSealWidth(?int $width): int
+    {
+        if ($width === null || $width < 1) {
+            $width = (int)$this->getRaw('sealWidth');
+        }
+
+        return min(self::MAX_SEAL_WIDTH, max(1, $width));
     }
 
     /**

@@ -45,4 +45,23 @@ defined('TYPO3') || defined('TYPO3_MODE') || die();
             ',
         ];
     }
+
+    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addToAllTCAtypes(
+        'tt_content',
+        'pi_flexform',
+        $cType,
+        'after:--palette--;;headers'
+    );
+
+    // v13 dropped the <TCEforms> migration of flex form data structures.
+    $dataStructure = $majorVersion >= 12
+        ? 'FILE:EXT:bm1_provenexpert/Configuration/FlexForms/ProvenExpert.xml'
+        : 'FILE:EXT:bm1_provenexpert/Configuration/FlexForms/ProvenExpertLegacy.xml';
+
+    if ($majorVersion >= 14) {
+        // From v14 the data structure belongs to the content type itself.
+        $GLOBALS['TCA']['tt_content']['types'][$cType]['columnsOverrides']['pi_flexform']['config']['ds'] = $dataStructure;
+    } else {
+        $GLOBALS['TCA']['tt_content']['columns']['pi_flexform']['config']['ds']['*,' . $cType] = $dataStructure;
+    }
 })();

@@ -11,6 +11,50 @@
                 <source>Shows the ProvenExpert rating (Google stars). The data is fetched on the server, so no third-party JavaScript is loaded and no consent is required.</source>
                 <target>Zeigt die ProvenExpert-Bewertung (Google-Sterne). Die Daten werden auf dem Server geholt, es wird kein fremdes JavaScript geladen und keine Einwilligung benötigt.</target>
             </trans-unit>
+            <trans-unit id="flexform.variant" approved="yes">
+                <source>Show</source>
+                <target>Anzeigen</target>
+            </trans-unit>
+            <trans-unit id="flexform.variant.rating" approved="yes">
+                <source>Rating (stars, link and rich snippet)</source>
+                <target>Bewertung (Sterne, Link und Rich Snippet)</target>
+            </trans-unit>
+            <trans-unit id="flexform.variant.seal" approved="yes">
+                <source>Seal (image)</source>
+                <target>Siegel (Bild)</target>
+            </trans-unit>
+            <trans-unit id="flexform.sheet.general" approved="yes">
+                <source>Display</source>
+                <target>Darstellung</target>
+            </trans-unit>
+            <trans-unit id="flexform.sealType" approved="yes">
+                <source>Seal type</source>
+                <target>Siegel-Typ</target>
+            </trans-unit>
+            <trans-unit id="flexform.sealType.portrait" approved="yes">
+                <source>Portrait</source>
+                <target>Hochformat</target>
+            </trans-unit>
+            <trans-unit id="flexform.sealType.landscape" approved="yes">
+                <source>Landscape</source>
+                <target>Querformat</target>
+            </trans-unit>
+            <trans-unit id="flexform.sealType.square" approved="yes">
+                <source>Square</source>
+                <target>Quadratisch</target>
+            </trans-unit>
+            <trans-unit id="flexform.sealType.circle" approved="yes">
+                <source>Circle</source>
+                <target>Rund</target>
+            </trans-unit>
+            <trans-unit id="flexform.sealWidth" approved="yes">
+                <source>Width</source>
+                <target>Breite</target>
+            </trans-unit>
+            <trans-unit id="flexform.sealWidth.description" approved="yes">
+                <source>Width of the seal image in pixels. ProvenExpert delivers at most 250.</source>
+                <target>Breite des Siegelbilds in Pixeln. ProvenExpert liefert maximal 250.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

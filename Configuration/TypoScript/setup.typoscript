@@ -16,3 +16,11 @@ lib.provenExpertRating {
     userFunc = Bm1\ProvenExpert\UserFunction\ProvenExpertRenderer->rating
 }
 
+# Seal image, served from the own server:
+#   page.10.variables.provenExpertSeal < lib.provenExpertSeal
+lib.provenExpertSeal = USER_INT
+lib.provenExpertSeal {
+    userFunc = Bm1\ProvenExpert\UserFunction\ProvenExpertRenderer->seal
+    type = portrait
+    width = 250
+}
