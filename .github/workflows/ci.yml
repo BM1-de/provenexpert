@@ -36,6 +36,10 @@ jobs:
       - run: composer validate --strict
       - name: Resolve dependencies for every supported TYPO3 version
         run: |
+          # This job only checks that the constraints resolve. Older TYPO3
+          # branches carry security advisories, which composer would otherwise
+          # refuse to resolve at all.
+          composer config policy.advisories.block false
           for constraint in "^10.4" "^11.5" "^12.4" "^13.4" "^14.0"; do
             echo "::group::typo3/cms-core:$constraint"
             composer update --dry-run --with="typo3/cms-core:$constraint" --no-interaction || exit 1
