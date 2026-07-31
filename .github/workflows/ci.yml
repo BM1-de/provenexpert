@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php }} lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The extension supports TYPO3 10.4 to 14, hence this range.
+        php: ['7.4', '8.1', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Lint PHP files
+        run: find Classes Configuration ext_localconf.php ext_emconf.php -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  composer:
+    name: Validate composer.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+      - name: Resolve dependencies for every supported TYPO3 version
+        run: |
+          for constraint in "^10.4" "^11.5" "^12.4" "^13.4" "^14.0"; do
+            echo "::group::typo3/cms-core:$constraint"
+            composer update --dry-run --with="typo3/cms-core:$constraint" --no-interaction || exit 1
+            echo "::endgroup::"
+          done

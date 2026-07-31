@@ -1,0 +1,47 @@
+name: TER release
+
+# Publishes to the TYPO3 Extension Repository whenever a version tag is pushed:
+#
+#   git tag 1.0.1 && git push origin 1.0.1
+#
+# Needs the repository secret TYPO3_API_TOKEN (an access token from
+# https://extensions.typo3.org, created with "tailor ter:token:create").
+# TER tokens expire - if this job fails with an authentication error, create a
+# fresh token and update the secret.
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  publish:
+    name: Publish to TER
+    runs-on: ubuntu-latest
+    env:
+      TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Read tag
+        id: tag
+        run: echo "version=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, mbstring, xml, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Install tailor
+        run: composer global require typo3/tailor --prefer-dist --no-progress --no-interaction
+
+      - name: Write the version into composer.json and ext_emconf.php
+        run: php ~/.composer/vendor/bin/tailor set-version ${{ steps.tag.outputs.version }}
+
+      - name: Publish
+        run: |
+          php ~/.composer/vendor/bin/tailor ter:publish \
+            --comment "Released via GitHub Actions from tag ${{ steps.tag.outputs.version }}" \
+            ${{ steps.tag.outputs.version }}
