@@ -1,7 +1,6 @@
 {
     "name": "bm1/provenexpert",
     "type": "typo3-cms-extension",
-    "version": "1.0.0",
     "description": "Renders the ProvenExpert rating (Google stars) server-side - no third-party JavaScript, no cookies, no consent needed.",
     "keywords": [
         "TYPO3 CMS",
