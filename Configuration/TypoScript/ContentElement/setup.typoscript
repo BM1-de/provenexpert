@@ -1,0 +1,17 @@
+###############################################################################
+# Rendering definition of the "ProvenExpert" content element.
+#
+# Registered as default content rendering, so the element also works when the
+# static template of this extension has not been added to the root template.
+#
+# The output is wrapped in <div class="bm1-provenexpert bm1-provenexpert--...">.
+# Set "wrapClass" for a different class, "disableWrap = 1" for raw markup, and
+# use "stdWrap" for anything beyond that.
+###############################################################################
+
+tt_content.bm1_provenexpert = USER_INT
+tt_content.bm1_provenexpert {
+    userFunc = Bm1\ProvenExpert\UserFunction\ProvenExpertRenderer->render
+    wrapClass = bm1-provenexpert
+    disableWrap = 0
+}

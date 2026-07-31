@@ -1,0 +1,30 @@
+# Every value here can be overridden per site. Put the same keys below
+# "settings.bm1_provenexpert" in the site configuration (TYPO3 v13+: site
+# settings / site set, v10-v12: config/sites/<site>/config.yaml).
+
+# cat=api/enable/10; type=string; label=API-ID:ProvenExpert API-ID. Zu finden im ProvenExpert-Konto unter "Reputations-Boost > Google-Sterne > PHP-Skripte". Statt des Klartextwerts kann auch ein Platzhalter wie %env(PROVENEXPERT_API_ID)% hinterlegt werden, dann wird die Umgebungsvariable gelesen.
+apiId =
+
+# cat=api/enable/20; type=string; label=API-Key:ProvenExpert API-Key, aus derselben Quelle wie die API-ID. Platzhalter %env(PROVENEXPERT_API_KEY)% wird ebenfalls unterstützt.
+apiKey =
+
+# cat=api/enable/30; type=int+; label=Cache-Dauer (Sekunden):Wie lange die Bewertung zwischengespeichert wird, bevor ProvenExpert erneut abgefragt wird. Voreinstellung: 3600 (eine Stunde).
+cacheLifetime = 3600
+
+# cat=api/enable/40; type=int+; label=Timeout (Sekunden):Maximale Wartezeit auf die ProvenExpert-API. Bei Zeitüberschreitung wird der letzte zwischengespeicherte Stand ausgegeben.
+timeout = 5
+
+# cat=rating/enable/5; type=options[Wie im ProvenExpert-Konto eingestellt=account,Sterne über Bewertungszahl=stars,Sterne neben Bewertungszahl=starsInline,Notentext über Bewertungszahl=text,Notentext und Bewertungszahl in einer Zeile=textInline]; label=Darstellung:ProvenExpert liefert immer die im Konto gewählte Darstellung; die API kennt dafür keinen Parameter. Ab der zweiten Option baut die Extension die sichtbare Ausgabe selbst aus ratingValue und reviewCount - das strukturierte JSON-LD wird dabei unverändert von ProvenExpert übernommen.
+ratingStyle = starsInline
+
+# cat=rating/enable/10; type=string; label=Sternenfarbe (Kontur):Hex-Farbe ohne führendes # (z. B. AB9044). Leer lassen für die ProvenExpert-Voreinstellung.
+strokeColor =
+
+# cat=rating/enable/20; type=string; label=Sternenfarbe (Füllung):Hex-Farbe ohne führendes # (z. B. AB9044). Leer lassen für die ProvenExpert-Voreinstellung.
+fillColor =
+
+# cat=rating/enable/30; type=string; label=Textfarbe:Hex-Farbe ohne führendes # (z. B. 726542). Leer lassen für die ProvenExpert-Voreinstellung.
+fontColor =
+
+# cat=feedback/enable/10; type=user[Bm1\ProvenExpert\Backend\ConfigurationInfo->feedback]; label=Bewerten
+feedback =

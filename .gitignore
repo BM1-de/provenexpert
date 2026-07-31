@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+.claude/
+vendor/
+composer.lock
+.Build/
+.php-cs-fixer.cache
+.phpunit.result.cache
+typo3temp/
+/public/
+/var/
+/packages/
+CLAUDE.md
+/Documentation-GENERATED-temp/

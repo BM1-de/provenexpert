@@ -1,0 +1,56 @@
+{
+    "name": "bm1/provenexpert",
+    "type": "typo3-cms-extension",
+    "version": "1.0.0",
+    "description": "Renders the ProvenExpert rating (Google stars) server-side - no third-party JavaScript, no cookies, no consent needed.",
+    "keywords": [
+        "TYPO3 CMS",
+        "Extension",
+        "ProvenExpert",
+        "Google stars",
+        "reviews",
+        "rating",
+        "GDPR",
+        "consent",
+        "privacy"
+    ],
+    "homepage": "https://github.com/BM1-de/provenexpert",
+    "license": [
+        "GPL-2.0-or-later"
+    ],
+    "support": {
+        "issues": "https://github.com/BM1-de/provenexpert/issues",
+        "source": "https://github.com/BM1-de/provenexpert"
+    },
+    "authors": [
+        {
+            "name": "Phillip Baumgärtner",
+            "role": "Developer",
+            "email": "baumgaertner@bm1.de",
+            "homepage": "https://bm1.de"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "typo3/cms-core": "^10.4 || ^11.5 || ^12.4 || ^13.4 || ^14.0"
+    },
+    "replace": {
+        "typo3-ter/provenexpert": "*"
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "bm1_provenexpert"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Bm1\\ProvenExpert\\": "Classes/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/cms-composer-installers": true,
+            "typo3/class-alias-loader": true
+        }
+    }
+}

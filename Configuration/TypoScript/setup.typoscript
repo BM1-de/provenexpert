@@ -1,0 +1,18 @@
+###############################################################################
+# ProvenExpert (server-side)
+#
+# Optional objects for integrators. The content element itself works without
+# this static template.
+###############################################################################
+
+tt_content.bm1_provenexpert {
+    wrapClass = {$plugin.tx_bm1provenexpert.wrapClass}
+}
+
+# Rating markup (stars, link, JSON-LD) for use in own templates:
+#   page.footerData.950 < lib.provenExpertRating
+lib.provenExpertRating = USER_INT
+lib.provenExpertRating {
+    userFunc = Bm1\ProvenExpert\UserFunction\ProvenExpertRenderer->rating
+}
+

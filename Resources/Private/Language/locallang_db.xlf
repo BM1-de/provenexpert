@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-07-31T00:00:00Z" product-name="bm1_provenexpert">
+        <header/>
+        <body>
+            <trans-unit id="content_element.title">
+                <source>ProvenExpert rating</source>
+            </trans-unit>
+            <trans-unit id="content_element.description">
+                <source>Shows the ProvenExpert rating (Google stars). The data is fetched on the server, so no third-party JavaScript is loaded and no consent is required.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

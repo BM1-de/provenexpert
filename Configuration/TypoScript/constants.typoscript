@@ -1,0 +1,4 @@
+plugin.tx_bm1provenexpert {
+    # cat=plugin.tx_bm1provenexpert//10; type=string; label=CSS class of the wrapper around the content element output
+    wrapClass = bm1-provenexpert
+}

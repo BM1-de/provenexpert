@@ -1,0 +1,61 @@
+categories:
+  provenexpert:
+    label: 'ProvenExpert'
+  provenexpert.api:
+    label: 'API access'
+    parent: provenexpert
+  provenexpert.display:
+    label: 'Display'
+    parent: provenexpert
+
+settings:
+  bm1_provenexpert.apiId:
+    label: 'API ID'
+    description: 'ProvenExpert account, "Reputation boost > Google stars > PHP scripts". A %env(NAME)% placeholder is resolved from the environment.'
+    category: provenexpert.api
+    type: string
+    default: ''
+  bm1_provenexpert.apiKey:
+    label: 'API key'
+    description: 'Belongs to the API ID. A %env(NAME)% placeholder is resolved from the environment.'
+    category: provenexpert.api
+    type: string
+    default: ''
+  bm1_provenexpert.cacheLifetime:
+    label: 'Cache lifetime (seconds)'
+    category: provenexpert.api
+    type: int
+    default: 3600
+  bm1_provenexpert.timeout:
+    label: 'Timeout (seconds)'
+    category: provenexpert.api
+    type: int
+    default: 5
+  bm1_provenexpert.ratingStyle:
+    label: 'Rating layout'
+    description: 'account = the layout selected in the ProvenExpert account. Any other value is rendered by the extension from ratingValue and reviewCount; the JSON-LD is taken over from ProvenExpert unchanged.'
+    category: provenexpert.display
+    type: string
+    default: 'starsInline'
+    enum:
+      account: 'As selected in the ProvenExpert account'
+      stars: 'Stars above the review count'
+      starsInline: 'Stars next to the review count'
+      text: 'Rating text above the review count'
+      textInline: 'Rating text and review count in one line'
+  bm1_provenexpert.strokeColor:
+    label: 'Star colour (outline)'
+    description: 'Hex colour without the leading #, e.g. AB9044.'
+    category: provenexpert.display
+    type: string
+    default: ''
+  bm1_provenexpert.fillColor:
+    label: 'Star colour (fill)'
+    category: provenexpert.display
+    type: string
+    default: ''
+  bm1_provenexpert.fontColor:
+    label: 'Text colour'
+    category: provenexpert.display
+    type: string
+    default: ''
