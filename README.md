@@ -11,6 +11,9 @@ which usually puts it behind a consent banner – where most visitors and search
 engines never get to see the rating. This extension is the PHP way, wrapped in
 proper TYPO3 plumbing: caching, backend configuration, content element.
 
+Full manual: [docs.typo3.org/p/bm1/provenexpert/main/en-us](https://docs.typo3.org/p/bm1/provenexpert/main/en-us/) ·
+TER entry: [extensions.typo3.org/extension/bm1_provenexpert](https://extensions.typo3.org/extension/bm1_provenexpert)
+
 ## Requirements
 
 | | |
