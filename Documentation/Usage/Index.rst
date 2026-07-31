@@ -27,7 +27,8 @@ Seal
     The ProvenExpert seal as an image - portrait, landscape, square or circle,
     up to 250 pixels wide. The image is stored below
     :code:`typo3temp/assets/bm1_provenexpert/` and delivered from your own
-    domain. The seal carries no structured data, so it can sit on the same page
+    domain. It keeps its aspect ratio and shrinks to the available width on
+    narrow screens. The seal carries no structured data, so it can sit on the same page
     as the rating.
 
 The ProvenExpert widget type :code:`bar` is not offered on purpose: its API

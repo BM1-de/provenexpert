@@ -97,7 +97,8 @@ The content element **ProvenExpert rating** shows either of two things:
   per page. Switch the automatic placement off entirely with `autoInsert`.
 * **Seal** – the ProvenExpert seal as an image, in portrait, landscape, square
   or circle, up to 250 pixels wide. The image is stored on your server and
-  delivered from there, so it works without consent as well. The seal carries
+  delivered from there, so it works without consent as well, and it scales down
+  in narrow columns. The seal carries
   no structured data and can therefore sit on the same page as the rating.
 
 The ProvenExpert widget type `bar` is deliberately not offered: its API response

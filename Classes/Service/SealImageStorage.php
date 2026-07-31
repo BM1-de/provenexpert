@@ -9,9 +9,9 @@ use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Stores the seal image on the own server and rewrites the markup accordingly,
- * so that showing the seal does not create a connection from the visitor's
- * browser to ProvenExpert.
+ * Rewrites the seal markup: the image is copied to the own server, so that
+ * showing the seal creates no connection from the visitor's browser to
+ * ProvenExpert, and it is allowed to shrink on narrow screens.
  */
 class SealImageStorage
 {
@@ -36,23 +36,60 @@ class SealImageStorage
     }
 
     /**
-     * Replaces every remote image reference in the given markup with a local copy.
+     * Replaces every remote image reference with a local copy and makes the
+     * image responsive.
      */
     public function localize(string $html): string
     {
-        $matches = [];
-        if ($html === '' || preg_match_all('/src="(https?:\/\/[^"]+)"/i', $html, $matches) === 0) {
+        if ($html === '') {
             return $html;
         }
 
-        foreach (array_unique($matches[1]) as $remoteUrl) {
-            $localUrl = $this->provideLocalCopy($remoteUrl);
-            if ($localUrl !== null) {
-                $html = str_replace($remoteUrl, $localUrl, $html);
+        $matches = [];
+        if (preg_match_all('/src="(https?:\/\/[^"]+)"/i', $html, $matches) > 0) {
+            foreach (array_unique($matches[1]) as $remoteUrl) {
+                $localUrl = $this->provideLocalCopy($remoteUrl);
+                if ($localUrl !== null) {
+                    $html = str_replace($remoteUrl, $localUrl, $html);
+                }
             }
         }
 
-        return $html;
+        return $this->makeResponsive($html);
+    }
+
+    /**
+     * ProvenExpert delivers the image with fixed width and height attributes,
+     * which overflow narrow columns. The attributes stay - they keep the
+     * browser from reflowing once the image is loaded - and CSS limits the
+     * rendered size to the available width.
+     */
+    private function makeResponsive(string $html): string
+    {
+        $replaced = preg_replace_callback(
+            '#<img\b[^>]*>#i',
+            static function (array $match): string {
+                $tag = $match[0];
+
+                if (stripos($tag, 'max-width') !== false) {
+                    return $tag;
+                }
+
+                if (preg_match('#style\s*=\s*"([^"]*)"#i', $tag) === 1) {
+                    return (string)preg_replace(
+                        '#style\s*=\s*"([^"]*)"#i',
+                        'style="$1;max-width:100%;height:auto"',
+                        $tag,
+                        1
+                    );
+                }
+
+                return (string)preg_replace('#<img\b#i', '<img style="max-width:100%;height:auto"', $tag, 1);
+            },
+            $html
+        );
+
+        return $replaced ?? $html;
     }
 
     /**
