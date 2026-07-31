@@ -31,6 +31,12 @@ settings:
     category: provenexpert.api
     type: int
     default: 5
+  bm1_provenexpert.autoInsert:
+    label: 'Show automatically'
+    description: 'Inserts the rating right before </body> on every page. Switch off to place it only via the content element or your own TypoScript.'
+    category: provenexpert.display
+    type: bool
+    default: true
   bm1_provenexpert.ratingStyle:
     label: 'Rating layout'
     description: 'account = the layout selected in the ProvenExpert account. Any other value is rendered by the extension from ratingValue and reviewCount; the JSON-LD is taken over from ProvenExpert unchanged.'

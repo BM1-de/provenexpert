@@ -35,6 +35,7 @@ class Settings
         'cacheLifetime' => 3600,
         'timeout' => 5,
         'ratingStyle' => 'starsInline',
+        'autoInsert' => true,
         'strokeColor' => '',
         'fillColor' => '',
         'fontColor' => '',
@@ -93,6 +94,14 @@ class Settings
         $style = $this->getString('ratingStyle');
 
         return $style !== '' ? $style : (string)self::DEFAULTS['ratingStyle'];
+    }
+
+    /**
+     * Whether the rating is placed before </body> automatically.
+     */
+    public function autoInsert(): bool
+    {
+        return (bool)$this->getRaw('autoInsert');
     }
 
     /**

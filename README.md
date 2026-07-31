@@ -39,6 +39,7 @@ site (see below).
 | `apiId`, `apiKey` | ProvenExpert API credentials |
 | `cacheLifetime` | how long a response is reused (default 3600 s) |
 | `timeout` | how long to wait for the API (default 5 s) |
+| `autoInsert` | place the rating before `</body>` on every page, default on |
 | `ratingStyle` | layout of the visible rating, see below |
 | `strokeColor`, `fillColor`, `fontColor` | colour overrides for the stars, exactly like the official PHP script |
 
@@ -84,9 +85,15 @@ such placeholders on its own (since v10).
 
 ## Usage
 
+Install, enter the credentials – done. The rating is placed before `</body>` on
+every page automatically, centred, without any TypoScript.
+
 ### Content element
 
-Add the content element **ProvenExpert rating** where the snippet should appear.
+Want it somewhere specific? Add the content element **ProvenExpert rating**
+there; the automatic placement then holds back, so there is never more than one
+review snippet per page. Switch the automatic placement off entirely with
+`autoInsert` in the extension configuration.
 
 ### TypoScript
 

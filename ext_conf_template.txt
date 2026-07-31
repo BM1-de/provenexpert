@@ -14,6 +14,9 @@ cacheLifetime = 3600
 # cat=api/enable/40; type=int+; label=Timeout (Sekunden):Maximale Wartezeit auf die ProvenExpert-API. Bei Zeitüberschreitung wird der letzte zwischengespeicherte Stand ausgegeben.
 timeout = 5
 
+# cat=rating/enable/1; type=boolean; label=Automatisch anzeigen:Fügt die Bewertung auf jeder Seite direkt vor </body> ein - ohne TypoScript oder Inhaltselement. Ausschalten, wenn die Bewertung ausschließlich über das Inhaltselement "ProvenExpert-Bewertung" oder eigenes TypoScript platziert werden soll. Steht auf einer Seite bereits ein Inhaltselement, wird nicht zusätzlich eingefügt (Google erwartet ein Rich Snippet pro Seite).
+autoInsert = 1
+
 # cat=rating/enable/5; type=options[Wie im ProvenExpert-Konto eingestellt=account,Sterne über Bewertungszahl=stars,Sterne neben Bewertungszahl=starsInline,Notentext über Bewertungszahl=text,Notentext und Bewertungszahl in einer Zeile=textInline]; label=Darstellung:ProvenExpert liefert immer die im Konto gewählte Darstellung; die API kennt dafür keinen Parameter. Ab der zweiten Option baut die Extension die sichtbare Ausgabe selbst aus ratingValue und reviewCount - das strukturierte JSON-LD wird dabei unverändert von ProvenExpert übernommen.
 ratingStyle = starsInline
 

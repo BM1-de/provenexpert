@@ -4,11 +4,21 @@
 Usage
 =====
 
+Automatic placement
+===================
+
+After installing the extension and entering the credentials, the rating is
+rendered before :code:`</body>` on every page, centred. Nothing else to do.
+
+Switch it off with :code:`autoInsert` in the extension configuration if you
+want to place the snippet yourself.
+
 Content element
 ===============
 
 Add the content element :guilabel:`ProvenExpert rating` where the snippet
-should appear.
+should appear. The automatic placement then holds back, so there is never more
+than one review snippet on a page.
 
 Google grants stars only for a snippet that is fully visible, and expects
 **one** review snippet per page.

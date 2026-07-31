@@ -1,17 +1,27 @@
 ###############################################################################
-# Rendering definition of the "ProvenExpert" content element.
+# Rendering of the "ProvenExpert" content element and the automatic placement.
 #
-# Registered as default content rendering, so the element also works when the
-# static template of this extension has not been added to the root template.
+# Registered as default content rendering, so both work right after installing
+# the extension - no static template, no TypoScript knowledge needed.
 #
-# The output is wrapped in <div class="bm1-provenexpert bm1-provenexpert--...">.
-# Set "wrapClass" for a different class, "disableWrap = 1" for raw markup, and
-# use "stdWrap" for anything beyond that.
+# The output is wrapped in <div class="bm1-provenexpert">. Set "wrapClass" for
+# a different class, "disableWrap = 1" for raw markup, and use "stdWrap" for
+# anything beyond that.
 ###############################################################################
 
 tt_content.bm1_provenexpert = USER_INT
 tt_content.bm1_provenexpert {
     userFunc = Bm1\ProvenExpert\UserFunction\ProvenExpertRenderer->render
+    wrapClass = bm1-provenexpert
+    disableWrap = 0
+}
+
+# Placed right before </body> unless switched off in the extension
+# configuration ("autoInsert"). Skipped automatically when the content element
+# already rendered the snippet on this page.
+page.footerData.9800 = USER_INT
+page.footerData.9800 {
+    userFunc = Bm1\ProvenExpert\UserFunction\ProvenExpertRenderer->footer
     wrapClass = bm1-provenexpert
     disableWrap = 0
 }

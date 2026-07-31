@@ -18,6 +18,8 @@ Extension configuration
         -   how long a response is reused, default 3600 seconds
     *   -   :code:`timeout`
         -   how long to wait for the API, default 5 seconds
+    *   -   :code:`autoInsert`
+        -   place the rating before :code:`</body>` on every page, default on
     *   -   :code:`ratingStyle`
         -   layout of the visible rating, see below
     *   -   :code:`strokeColor`, :code:`fillColor`, :code:`fontColor`
@@ -39,6 +41,8 @@ exactly as intended.
 ..  list-table::
     :header-rows: 1
 
+    *   -   :code:`autoInsert`
+        -   place the rating before :code:`</body>` on every page, default on
     *   -   :code:`ratingStyle`
         -   Output
     *   -   :code:`starsInline` (default)
