@@ -7,12 +7,11 @@ on:
 
 jobs:
   lint:
-    name: PHP ${{ matrix.php }} lint
+    name: Lint on PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # The extension supports TYPO3 10.4 to 14, hence this range.
         php: ['7.4', '8.1', '8.3', '8.4']
     steps:
       - uses: actions/checkout@v6
@@ -23,7 +22,7 @@ jobs:
       - name: Lint PHP files
         run: find Classes Configuration ext_localconf.php ext_emconf.php -name '*.php' -print0 | xargs -0 -n1 php -l
 
-  composer:
+  validate:
     name: Validate composer.json
     runs-on: ubuntu-latest
     steps:
@@ -34,14 +33,31 @@ jobs:
           tools: composer:v2
           coverage: none
       - run: composer validate --strict
-      - name: Resolve dependencies for every supported TYPO3 version
+
+  resolve:
+    name: TYPO3 ${{ matrix.typo3 }} on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { typo3: '^10.4', php: '7.4' }
+          - { typo3: '^11.5', php: '7.4' }
+          - { typo3: '^12.4', php: '8.1' }
+          - { typo3: '^13.4', php: '8.2' }
+          - { typo3: '^14.0', php: '8.3' }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+      - name: Resolve dependencies
         run: |
-          # This job only checks that the constraints resolve. Older TYPO3
-          # branches carry security advisories, which composer would otherwise
-          # refuse to resolve at all.
+          # Only the resolvability of the constraints is checked here. Older
+          # TYPO3 branches carry security advisories, which composer would
+          # otherwise refuse to resolve at all.
           composer config policy.advisories.block false
-          for constraint in "^10.4" "^11.5" "^12.4" "^13.4" "^14.0"; do
-            echo "::group::typo3/cms-core:$constraint"
-            composer update --dry-run --with="typo3/cms-core:$constraint" --no-interaction || exit 1
-            echo "::endgroup::"
-          done
+          composer require "typo3/cms-core:${{ matrix.typo3 }}" --no-update --no-interaction
+          composer update --dry-run --no-interaction
